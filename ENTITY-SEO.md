@@ -25,7 +25,7 @@ weitere aufsetzt.
   `WebSite` + `ProfilePage`, verknüpft über feste `@id`-Anker. Die
   `@id`-Werte bei Änderungen nie anfassen — daran hängt Googles Zuordnung.
 - **`sameAs`** auf alle fünf bestätigten Profile (Instagram, YouTube, TikTok,
-  X, Skool). Damit sagst du Google: das ist alles dieselbe Person.
+  X, Young Founders Club). Damit sagst du Google: das ist alles dieselbe Person.
 - **Sichtbare Profil-Leiste im Footer** mit `rel="me"`. Verweise wirken
   stärker, wenn sie auch im sichtbaren Markup stehen, nicht nur im JSON-LD.
 - **`robots.txt` + `sitemap.xml`** neu angelegt.
@@ -131,7 +131,7 @@ Jeder Link nach `https://www.claude-erfolg.de/` trägt UTM-Parameter (direkt auf
 
 `utm_source` ist immer `delucalegacy`. Auswerten im Meta-Events-Manager / in der Analyse von claude-erfolg.de
 nach `utm_source=delucalegacy`, aufgeschlüsselt nach `utm_campaign` = welcher Ratgeber Leads bringt.
-Hinweis: Der Haupt-CTA in den Wissen-Artikeln führt zu Skool, nicht zu claude-erfolg.de — von dort kommt nur
+Hinweis: Der Haupt-CTA in den Wissen-Artikeln führt zum Young Founders Club (youngfoundersclub.de), nicht zu claude-erfolg.de — von dort kommt nur
 der „CLS"-Link in der Navigation. Wer die Artikel als Lead-Quelle messen will, muss das bewusst entscheiden.
 
 Diese Datei ist per `_config.yml` vom Pages-Build ausgeschlossen (war bis 09.10. unter /ENTITY-SEO öffentlich).
