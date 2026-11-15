@@ -1,7 +1,6 @@
 /* Ergänzung zu /wissen/wissen.css für die Personen-Seiten (Über mich, Journal).
    Nur Bausteine, die es dort noch nicht gibt: Fotostreifen, Steckbrief, Zeitstrahl, Profil-Leiste. */
-nav.top .links{gap:16px}
-@media(max-width:420px){nav.top .links{gap:13px;font-size:14px}nav.top .wrap{gap:12px}}
+nav.top .links{gap:2px}
 
 .foto{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin:30px 0 6px}
 .foto figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
