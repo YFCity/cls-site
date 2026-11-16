@@ -203,7 +203,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .top{position:fixed;inset:0 0 auto;z-index:var(--z-nav);transition:background-color .4s var(--ease),border-color .4s var(--ease),transform .5s var(--ease)}
 html:not(.js) .top,.top.solid{background:oklch(0.145 0.006 55 / .86);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:var(--s-4);height:68px;max-width:none}
-.logo{font:400 22px/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;color:var(--ink);margin-right:auto}
+.logo{white-space:nowrap;flex:none;font:400 22px/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;color:var(--ink);margin-right:auto}
 .logo i{font-style:normal;color:var(--clay)}
 .nav-links{display:none;gap:2px;align-items:center}
 .nav-links a{color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:var(--r-s);transition:color .2s}
@@ -289,14 +289,6 @@ html:not(.js) .top,.top.solid{background:oklch(0.145 0.006 55 / .86);backdrop-fi
 .hero-cap{position:absolute;right:var(--gutter);top:50%;writing-mode:vertical-rl;font:500 11px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:oklch(0.96 0.01 80 / .7);display:none}
 @media (min-width:900px){.hero-cap{display:block}}
 
-/* ── Laufband ── */
-.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg)}
-.band-track{display:flex;width:max-content;animation:band 38s linear infinite}
-.band span{font:400 clamp(1.6rem,4vw,2.6rem)/1 var(--f-display);text-transform:uppercase;padding:0 .5em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px oklch(0.96 0.01 80 / .45)}
-.band span:nth-child(3n+1){color:var(--ink);-webkit-text-stroke:0}
-.band span.dot{color:var(--clay);-webkit-text-stroke:0;padding:0 .1em}
-@keyframes band{to{transform:translateX(-50%)}}
-
 /* ── Sektionen allgemein ── */
 .sec{padding:var(--s-9) 0;position:relative}
 .sec-head{display:grid;gap:var(--s-4);margin-bottom:var(--s-7)}
@@ -311,87 +303,152 @@ html:not(.js) .top,.top.solid{background:oklch(0.145 0.006 55 / .86);backdrop-fi
 .js .rl.in .ln>span{transform:none}
 .js .rl.in .ln:nth-child(2)>span{transition-delay:.08s}.js .rl.in .ln:nth-child(3)>span{transition-delay:.16s}
 
-/* ── Szene: Damals → Heute ── */
-.wende{position:relative;height:260svh}
-.wende-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
-.wende-layer{position:absolute;inset:0;display:grid;align-content:end;padding:0 var(--gutter) 9svh}
-.damals{background:
-  radial-gradient(90% 60% at 70% 30%,oklch(0.30 0.02 60 / .35),transparent 70%),
-  repeating-linear-gradient(0deg,oklch(0.96 0.01 80 / .025) 0 1px,transparent 1px 3px),
-  oklch(0.16 0.004 60)}
-.damals .zahl,.heute .zahl{position:absolute;right:calc(var(--gutter) - .04em);top:12svh;font:400 clamp(11rem,52vw,30rem)/.8 var(--f-display);letter-spacing:-.01em}
-.damals .zahl{color:oklch(0.96 0.01 80 / .08)}
-.wende-txt{position:relative;max-width:var(--max);width:100%;margin:0 auto}
-.wende-txt .label{margin-bottom:var(--s-4)}
-.wende-txt h2{font-size:clamp(3rem,12.5vw,7.4rem)}
-.wende-txt p{margin-top:var(--s-5);max-width:40ch;color:var(--ink-2);font-size:clamp(1.05rem,1.8vw,1.25rem)}
-.wende-txt p b{color:var(--ink);font-weight:600}
-.damals .wende-txt h2{color:oklch(0.80 0.006 70)}
-.damals .wende-txt{opacity:calc(1 - 2.2 * var(--p-heute,0));transform:translateY(calc(-40px * var(--p-heute,0)))}
-.heute .wende-txt{opacity:calc(2.2 * var(--p-heute,0) - .9)}
-html:not(.js) .damals .wende-txt,html:not(.js) .heute .wende-txt{opacity:1;transform:none}
-.damals .strike{position:relative;display:inline-block}
-.damals .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:var(--clay);transform:scaleX(var(--p-strike,0));transform-origin:left}
-.heute{clip-path:inset(calc(100% * (1 - var(--p-heute,0))) 0 0 0)}
-.heute picture,.heute>img{position:absolute;inset:0;z-index:-1}
-.heute img{width:100%;height:100%;object-fit:cover;object-position:40% 55%;transform:scale(calc(1.18 - .18 * var(--p-heute,0)))}
-.heute::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,oklch(0.145 0.006 55 / .25),transparent 35%,oklch(0.145 0.006 55 / .5) 62%,oklch(0.145 0.006 55 / .94))}
-.heute .zahl{color:var(--clay);mix-blend-mode:normal;opacity:.92;text-shadow:0 10px 60px oklch(0.1 0.01 40 / .5)}
-.wende-bar{position:absolute;left:var(--gutter);right:var(--gutter);top:84px;height:2px;background:var(--line);z-index:3}
-.wende-bar i{display:block;height:100%;background:var(--clay);transform:scaleX(var(--p,0));transform-origin:left}
-.wende-tags{position:absolute;left:var(--gutter);top:100px;z-index:3;display:flex;gap:14px}
-.wende-tags span{font:500 11.5px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.wende-tags span.on{color:var(--clay)}
-@media (min-width:900px){
-  .damals .zahl,.heute .zahl{top:auto;bottom:6svh;font-size:clamp(14rem,34vw,34rem)}
-  .wende-layer{padding-bottom:12svh}
-  .heute img{object-position:50% 55%}
-}
-/* ohne JS oder mit reduzierter Bewegung: zwei Bilder untereinander */
-html:not(.js) .wende{height:auto}
-html:not(.js) .wende-stage{position:relative;height:auto;overflow:visible}
-html:not(.js) .wende-layer{position:relative;min-height:90svh}
-html:not(.js) .heute{clip-path:none}
-html:not(.js) .heute img{transform:none}
-html:not(.js) .wende-bar,html:not(.js) .wende-tags{display:none}
-html:not(.js) .damals .strike::after{transform:scaleX(1)}
+/* ─────────────────────────────────────────────────────────────
+   Runde 3 · Die Akte. Jede Szene hängt an EINEM Fortschrittswert
+   (--p der Sektion, --k/--k2/--v einzelner Elemente, per JS aus
+   data-k / data-k2 / data-win). Ohne JS oder bei reduzierter
+   Bewegung: dieselben Inhalte als ruhige Abschnitte untereinander.
+   ───────────────────────────────────────────────────────────── */
+.akt{position:relative}
+.akt .stage{position:relative;isolation:isolate}
+.js .akt[data-pin]{height:var(--h,300svh)}
+.js .akt[data-pin]>.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.akt-label{display:flex;gap:10px;align-items:center}
+.akt-label b{color:var(--clay);font-weight:500}
 
-/* ── Story: Stationen ── */
-.story-grid{display:grid;gap:var(--s-7)}
-.stations{list-style:none;margin:0;padding:0;position:relative}
-.stations::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:1px;background:var(--line)}
-.stations::after{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:1px;background:var(--clay);transform:scaleY(var(--p-line,0));transform-origin:top}
-html:not(.js) .stations::after{display:none}
-.st{position:relative;display:grid;grid-template-columns:44px 1fr;gap:0 var(--s-4);padding:0 0 var(--s-7)}
-.st:last-child{padding-bottom:0}
-.st .no{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:500 12px/1 var(--f-mono);background:var(--bg);border:1px solid var(--line-2);color:var(--ink-2);transition:background-color .5s var(--ease),color .5s,border-color .5s}
-.st.in .no{border-color:var(--clay);color:var(--clay)}
-.st.now .no{background:var(--clay);color:var(--clay-ink);border-color:var(--clay)}
-.st .when{display:block;margin:10px 0 var(--s-2)}
-.st h3{font:400 clamp(1.9rem,5.4vw,3rem)/.95 var(--f-display);text-transform:uppercase;margin-bottom:var(--s-3)}
-.st p{color:var(--ink-2);max-width:60ch}
-.st p b{color:var(--ink);font-weight:600}
-.st-foto{margin:var(--s-5) 0 0;border-radius:var(--r-m);overflow:hidden;max-width:420px;aspect-ratio:4/3;background:var(--bg-2)}
-.st-foto img{width:100%;height:100%;object-fit:cover}
-.js .st .rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease-expo)}
-.js .st.in .rv{opacity:1;transform:none}
+/* Akt-Anzeige in der Kopfzeile */
+.akt-ind{flex:1 1 auto;min-width:0;text-overflow:ellipsis;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:auto;margin-left:-6px;white-space:nowrap;overflow:hidden;opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .5s var(--ease-expo)}
+.akt-ind.on{opacity:1;transform:none}
+.akt-ind b{color:var(--clay);font-weight:500}
+.js .logo{margin-right:0}
+html:not(.js) .akt-ind{display:none}
+@media (max-width:440px){.akt-ind span{display:none}}
+@media (max-width:370px){.akt-ind{display:none}.js .logo{margin-right:auto}}
+
+/* ── Akt I · Damals: Kinderzimmer ── */
+.akt1{background:oklch(0.15 0.004 60)}
+.akt1>.stage{display:grid;gap:var(--s-6);padding:var(--s-9) var(--gutter) var(--s-8);background:
+  radial-gradient(70% 50% at 50% 45%,oklch(0.30 0.01 70 / .35),transparent 70%),
+  repeating-linear-gradient(0deg,oklch(0.96 0.01 80 / .022) 0 1px,transparent 1px 3px)}
+.a1-head{max-width:var(--max);width:100%;margin:0 auto}
+.a1-head h2{font-size:clamp(2.6rem,10vw,5rem);margin-top:var(--s-3);color:oklch(0.86 0.006 70)}
+.a1-foto{margin:0;justify-self:center;width:min(64vw,320px)}
+.a1-frame{position:relative;aspect-ratio:540/962;border-radius:20px;overflow:hidden;background:#151413;box-shadow:0 40px 90px oklch(0.05 0.01 50 / .7),0 0 0 1px var(--line-2)}
+.a1-frame img{width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+.a1-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,oklch(0.1 0.005 60 / .75))}
+.a1-cap{margin-top:12px;text-align:center}
+.a1-list{list-style:none;margin:0 auto;padding:0;max-width:var(--max);width:100%}
+.a1-list li{position:relative;width:max-content;max-width:100%;font:400 clamp(2.9rem,13vw,7.6rem)/.98 var(--f-display);text-transform:uppercase;color:oklch(0.93 0.008 75);text-shadow:0 6px 40px oklch(0.08 0.01 50 / .9)}
+.a1-list li::after{content:"";position:absolute;left:-3%;right:-3%;top:50%;height:.11em;margin-top:-.055em;background:var(--clay);transform:scaleX(var(--k2,1));transform-origin:left;box-shadow:0 0 30px oklch(0.665 0.131 39.6 / .5)}
+.a1-list li small{display:block;font:500 12px/1.4 var(--f-mono);letter-spacing:.16em;color:var(--muted);text-shadow:none;margin-top:4px}
+.a1-end{max-width:var(--max);width:100%;margin:0 auto}
+.a1-end p:first-child{font:400 clamp(2rem,8.4vw,4.6rem)/1.02 var(--f-serif);font-style:italic;color:var(--ink);max-width:16ch}
+.a1-end p:first-child em{color:var(--clay);font-style:italic}
+.a1-end p+p{margin-top:var(--s-4);color:var(--ink-2);max-width:40ch}
+/* gepinnt */
+.js .akt1>.stage{display:block;padding:0}
+.js .a1-head{position:absolute;left:var(--gutter);right:var(--gutter);top:92px;z-index:3;opacity:calc(1 - var(--k,0))}
+.js .a1-foto{position:absolute;left:50%;top:52%;width:auto;height:min(70svh,640px);aspect-ratio:540/962;z-index:1;
+  transform:translate(-50%,-50%) scale(calc(.78 + .22 * var(--k,0)));filter:brightness(calc(1 - .55 * var(--k2,0)))}
+.js .a1-foto .a1-frame{height:100%}
+.js .a1-frame img{transform:scale(calc(1 + .55 * var(--k2,0)))}
+.js .a1-cap{opacity:calc(1 - var(--k2,0))}
+.js .a1-head,.js .a1-list,.js .a1-end{width:auto}
+.js .a1-list{opacity:calc(1 - var(--k,0));position:absolute;left:var(--gutter);right:var(--gutter);top:57%;transform:translateY(-50%);z-index:2;display:grid;justify-items:start;gap:.12em}
+.js .a1-list li{opacity:var(--k,0);transform:translate3d(calc(-24px * (1 - var(--k,0))),0,0) scale(calc(1.06 - .06 * var(--k,0)));transform-origin:left center}
+.js .a1-list li:nth-child(even){justify-self:end;transform-origin:right center;transform:translate3d(calc(24px * (1 - var(--k,0))),0,0) scale(calc(1.06 - .06 * var(--k,0)))}
+.js .a1-list li small{opacity:calc(1 - var(--k2,0))}
+.js .a1-end{position:absolute;left:var(--gutter);right:var(--gutter);bottom:7svh;z-index:3;opacity:var(--k,0);transform:translateY(calc(30px * (1 - var(--k,0))))}
 @media (min-width:900px){
-  .story-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:var(--s-9);align-items:start}
-  .story-grid .sec-head{position:sticky;top:120px;margin-bottom:0}
-  .story-grid .sec-head h2{font-size:clamp(3.4rem,5.6vw,5.6rem)}
+  .akt1>.stage{grid-template-columns:1fr auto;align-items:center}
+  .a1-head,.a1-list,.a1-end{grid-column:1}
+  .a1-foto{grid-column:2;grid-row:1 / span 3}
+  .js .a1-foto{left:68%;height:min(78svh,720px)}
+  .js .a1-list{left:calc(var(--gutter) + 2vw);right:42%;top:56%}
+  .js .a1-list li{font-size:clamp(4rem,7.4vw,8rem)}
+  .js .a1-end{left:calc(var(--gutter) + 2vw);bottom:9svh}
 }
 
-/* ── Bilanz ── */
-.bilanz{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ledger{margin:0;border-top:2px solid var(--ink)}
-.ledger .row{display:grid;grid-template-columns:1fr;gap:6px;padding:var(--s-5) 0;border-bottom:1px solid var(--line)}
-.ledger dt{font:400 clamp(2.4rem,9vw,4.4rem)/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--ink)}
-.ledger dt i{font-style:normal;color:var(--clay)}
-.ledger dd{margin:0;color:var(--ink-2);max-width:56ch}
-.ledger dd b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
-@media (min-width:760px){.ledger .row{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:var(--s-6)}}
+/* ── Akt II · Die Wende: Satz schreibt sich beim Scrollen ── */
+.akt2{background:linear-gradient(180deg,oklch(0.15 0.004 60),var(--bg) 70%)}
+.akt2>.stage{display:grid;align-content:center;padding:var(--s-9) var(--gutter)}
+.a2-in{max-width:var(--max);width:100%;margin:0 auto}
+.a2-txt{margin-top:var(--s-5);font:400 clamp(2.2rem,8.6vw,7rem)/1.04 var(--f-serif);font-style:italic;letter-spacing:-.015em;max-width:19ch;color:var(--ink)}
+.a2-txt .w{opacity:calc(.13 + .87 * var(--k,1));transition:opacity .2s linear}
+.a2-txt b{font:400 1.02em/1 var(--f-display);font-style:normal;text-transform:uppercase;letter-spacing:.005em;color:var(--clay)}
+.pill{display:inline-block;width:1.7em;height:.86em;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;background:var(--bg-3);box-shadow:0 0 0 1px var(--line-2)}
+.pill img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.js .a2-txt .pill{transform:scale(calc(.6 + .4 * var(--k,1)));opacity:var(--k,1);transition:transform .3s var(--ease)}
+.a2-foot{margin-top:var(--s-6);color:var(--ink-2);max-width:44ch}
+.js .a2-foot{opacity:var(--k,1)}
+
+/* ── Akt III · Aufstieg: Filmstreifen, seitwärts ── */
+.akt3{background:var(--bg)}
+.akt3>.stage{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:var(--s-5);padding:var(--s-8) 0}
+.a3-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s-4);max-width:none}
+.a3-head h2{font-size:clamp(2.6rem,9vw,5.4rem);margin-top:var(--s-3)}
+.a3-alter{text-align:right;flex:none}
+.a3-alter b{display:block;font:400 clamp(4.2rem,17vw,9rem)/.8 var(--f-display);color:transparent;-webkit-text-stroke:1.5px var(--clay);font-variant-numeric:tabular-nums}
+.a3-alter span{font:500 11px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.a3-track{display:flex;gap:clamp(14px,2.4vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 6px;scrollbar-width:none}
+.a3-track::-webkit-scrollbar{display:none}
+.panel{flex:0 0 min(84vw,1000px);scroll-snap-align:start;display:grid;gap:var(--s-4);align-content:start}
+.panel .ph{position:relative;margin:0;height:min(40svh,96vw);border-radius:var(--r-m);overflow:hidden;background:var(--bg-2)}
+.panel .ph img{width:100%;height:100%;object-fit:cover;transform:translate3d(calc(var(--pp,0) * -7%),0,0) scale(1.16)}
+.panel .when{display:block}
+.panel h3{font:400 clamp(1.8rem,6.6vw,3.6rem)/.94 var(--f-display);text-transform:uppercase;margin:var(--s-2) 0 var(--s-3)}
+.panel p{color:var(--ink-2);max-width:46ch;font-size:16px}
+.panel p b{color:var(--ink);font-weight:600}
+.panel.typo .ph{display:grid;place-items:center;background:
+  radial-gradient(80% 70% at 30% 20%,oklch(0.665 0.131 39.6 / .22),transparent 60%),var(--bg-2)}
+.panel.typo .ph span{font:400 clamp(4rem,19vw,12rem)/.8 var(--f-display);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px oklch(0.96 0.01 80 / .55);transform:translate3d(calc(var(--pp,0) * -14%),0,0);white-space:nowrap}
+.panel.now .ph{box-shadow:0 0 0 1px var(--clay)}
+.js .a3-track{overflow:visible;scroll-snap-type:none;transform:translate3d(calc(-1px * var(--x,0)),0,0);will-change:transform;padding-bottom:0}
+.js .akt3[data-pin]{height:calc(100svh + var(--over,1200px) + 40svh)}
+.js .akt3>.stage{padding:84px 0 0}
+@media (min-width:900px){
+  .panel{flex-basis:min(74vw,1080px);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:var(--s-7);align-items:end}
+  .panel .ph{height:min(58svh,620px)}
+  .panel .txt{padding-bottom:var(--s-3)}
+}
+
+/* ── Akt IV · Heute: Bild öffnet sich, Zahlen übernehmen ── */
+.akt4{background:var(--bg)}
+.akt4>.stage{display:grid}
+.a4-bild{position:relative;margin:0;height:80svh;overflow:hidden}
+.a4-bild img{width:100%;height:100%;object-fit:cover;object-position:45% 55%}
+.a4-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,oklch(0.145 0.006 55 / .3),transparent 30%,oklch(0.145 0.006 55 / .55) 62%,oklch(0.145 0.006 55 / .96))}
+.a4-head{padding:0 var(--gutter);max-width:var(--max);width:100%;margin:-30svh auto 0;position:relative}
+.a4-head h2{font-size:clamp(3.2rem,13vw,8rem);margin-top:var(--s-3)}
+.a4-head p:last-child{margin-top:var(--s-4);max-width:42ch;color:var(--ink-2)}
+.a4-head p b{color:var(--ink);font-weight:600}
+.a4-zahlen{margin:var(--s-8) auto 0;padding:0 var(--gutter);max-width:var(--max);width:100%;display:grid;gap:0}
+.z{padding:var(--s-5) 0;border-top:1px solid var(--line)}
+.z dt{font:400 clamp(3.6rem,17vw,7rem)/.9 var(--f-display);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.z dt i{font-style:normal;color:var(--clay)}
+.z dd{margin:var(--s-3) 0 0;color:var(--ink-2);max-width:44ch}
+.z dd b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.a4-fine{padding:0 var(--gutter) var(--s-8);max-width:var(--max);margin:var(--s-4) auto 0;width:100%}
+/* gepinnt */
+.js .akt4>.stage{display:block}
+.js .a4-bild{position:absolute;inset:0;height:auto;clip-path:inset(calc(32% * (1 - var(--k,0))) 0 0 0)}
+.js .a4-bild img{transform:scale(calc(1.22 - .22 * var(--k,0)))}
+.js .a4-bild::before{content:"";position:absolute;inset:0;z-index:1;background:oklch(0.12 0.006 55);opacity:calc(.78 * var(--k2,0))}
+.js .a4-head{position:absolute;left:0;right:0;bottom:10svh;margin:0 auto;opacity:calc(var(--k,0) * (1 - var(--k2,0)));transform:translateY(calc(40px * (1 - var(--k,0)) - 60px * var(--k2,0)))}
+.js .a4-zahlen{position:absolute;inset:0;margin:0;max-width:none;display:block}
+.js .z{position:absolute;left:var(--gutter);right:var(--gutter);top:50%;border:0;padding:0;text-align:center;opacity:var(--v,0);transform:translateY(calc(-50% + 50px * (1 - var(--v,0)) * var(--dir,1)))}
+.js .z dt{font-size:clamp(3.6rem,18vw,15rem)}
+.js .z dd{margin:var(--s-4) auto 0;font-size:clamp(1rem,1.6vw,1.2rem)}
+.js .a4-fine{position:absolute;left:0;right:0;bottom:4svh;margin:0 auto;padding-bottom:0;text-align:center;opacity:var(--k2,0)}
+.js .a4-dots{position:absolute;left:50%;top:calc(50% + min(30svh,260px));transform:translateX(-50%);display:flex;gap:8px;opacity:var(--k2,0)}
+.a4-dots{display:none}
+.a4-dots i{width:22px;height:2px;background:var(--line-2);overflow:hidden;position:relative}
+.a4-dots i::after{content:"";position:absolute;inset:0;background:var(--clay);transform:scaleX(var(--k,0));transform-origin:left}
+
+/* ── CLS ── */
+.cls-sec{padding:var(--s-8) 0 var(--s-9)}
 .fine{margin-top:var(--s-4);font-size:14px;color:var(--muted);max-width:70ch}
-.cls{margin-top:var(--s-8);display:grid;gap:var(--s-6);padding:clamp(24px,5vw,56px);border:1px solid oklch(0.665 0.131 39.6 / .45);border-radius:var(--r-l);background:radial-gradient(120% 90% at 100% 0%,var(--clay-dim),transparent 60%),var(--bg)}
+.cls{display:grid;gap:var(--s-6);padding:clamp(24px,5vw,56px);border:1px solid oklch(0.665 0.131 39.6 / .45);border-radius:var(--r-l);background:radial-gradient(120% 90% at 100% 0%,var(--clay-dim),transparent 60%),var(--bg)}
 .cls h3{font:400 clamp(2.2rem,6.5vw,3.8rem)/.95 var(--f-display);text-transform:uppercase;margin-top:14px}
 .cls p{color:var(--ink-2);max-width:56ch;margin-top:var(--s-4)}
 .cls p b{color:var(--ink);font-weight:600}
@@ -408,37 +465,49 @@ html:not(.js) .stations::after{display:none}
 .loop .d{color:var(--muted);font-size:15px}
 @media (min-width:900px){.cls{grid-template-columns:1.2fr .8fr;align-items:center;gap:var(--s-8)}}
 
-/* ── Kamerarolle (horizontal) ── */
-.rolle{padding:var(--s-9) 0 var(--s-8);overflow:clip}
+/* ── Kamerarolle als Kamerafahrt: Fotos fliegen auf dich zu ── */
+.rolle{padding:var(--s-9) 0 var(--s-8);overflow:clip;background:var(--bg)}
 .rolle-head{display:grid;gap:var(--s-4);margin-bottom:var(--s-6)}
-.rolle-head h2{font-size:clamp(3rem,11vw,6.4rem)}
-.rolle-head p:not(.label){color:var(--ink-2);max-width:52ch}
+.rolle-head h2{font-size:clamp(2.8rem,11vw,6.4rem)}
+.rolle-head p:not(.label){color:var(--ink-2);max-width:46ch}
 .rolle-head p b{color:var(--ink);font-weight:600}
-.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 8px;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.shot{flex:0 0 auto;width:min(74vw,340px);margin:0;scroll-snap-align:start;scroll-margin-left:var(--gutter)}
-.shot.w{width:min(88vw,560px)}
+.shot{flex:0 0 auto;width:min(70vw,320px);margin:0;scroll-snap-align:start}
 .shot .f{position:relative;overflow:hidden;border-radius:var(--r-m);background:var(--bg-2);aspect-ratio:3/4}
-.shot.w .f{aspect-ratio:16/10}
-.shot.t .f{aspect-ratio:9/16}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-expo),filter .8s var(--ease)}
-.shot:hover img{transform:scale(1.05)}
+.shot.w .f{aspect-ratio:16/10}.shot.w{width:min(86vw,520px)}
+.shot img{width:100%;height:100%;object-fit:cover}
 .shot figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font:500 11.5px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .shot figcaption b{color:var(--ink);font-weight:500}
 .rolle-hint{margin-top:14px;padding:0 var(--gutter)}
-/* Desktop: Leiste gepinnt, vertikales Scrollen schiebt sie seitwärts */
-@media (min-width:900px) and (hover:hover){
-  .pin-x .rolle{height:var(--pin-h,300svh);padding:0}
-  .pin-x .rolle-stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;overflow:hidden}
-  .pin-x .track{overflow:visible;scroll-snap-type:none;transform:translateX(calc(-1px * var(--x,0)));will-change:transform;padding-bottom:0}
-  .pin-x .shot{width:340px}.pin-x .shot.w{width:620px}.pin-x .shot.t{width:300px}
-  .pin-x .rolle-hint{display:none}
-  .shot .f{aspect-ratio:3/4;height:62svh;width:auto}
-  .pin-x .shot .f{height:54svh;aspect-ratio:auto}
-  .pin-x .rolle-head{grid-template-columns:auto minmax(0,46ch);align-items:end;column-gap:var(--s-8);margin-bottom:var(--s-5)}
-  .pin-x .rolle-head .label{grid-column:1 / -1}
-  .pin-x .rolle-head h2{font-size:clamp(3rem,5.4vw,5.4rem)}
-  .pin-x .shot.w .f{aspect-ratio:auto}
+.js .rolle{padding:0}
+.js .rolle>.stage{perspective:900px;perspective-origin:50% 50%}
+.js .rolle-head{position:absolute;inset:0;margin:0;z-index:2;pointer-events:none;text-shadow:0 2px 30px oklch(0.1 0.01 50 / .95),0 0 8px oklch(0.1 0.01 50 / .8);display:grid;align-content:center;justify-items:center;text-align:center;padding:0 var(--gutter)}
+.js .rolle-head p:not(.label){max-width:36ch}
+@media (max-width:899px){.js .rolle-head p:not(.label){display:none}}
+.js .rolle .track{position:absolute;inset:0;z-index:1;display:block;overflow:visible;padding:0;transform-style:preserve-3d;pointer-events:none}
+.js .shot{position:absolute;left:50%;top:50%;width:min(44vw,300px);will-change:transform,opacity;opacity:0;transform-style:preserve-3d}
+.js .shot.w{width:min(66vw,460px)}
+.js .shot .f{box-shadow:0 30px 70px oklch(0.05 0.01 50 / .6)}
+.js .rolle-hint{display:none}
+
+/* ── Akt VI · Wie wird man so? ── */
+.so{position:relative}
+.so>.stage{display:grid;align-content:center;padding:var(--s-9) var(--gutter) var(--s-6)}
+.so-bg{display:none}
+.so-h{max-width:var(--max);width:100%;margin:var(--s-4) auto 0;line-height:.86}
+.so-a{display:block;font-size:clamp(3.4rem,13vw,9rem)}
+.so-b{display:block;font:400 clamp(9rem,52vw,30rem)/.82 var(--f-display);text-transform:uppercase;color:var(--clay);letter-spacing:-.01em;margin-left:-.03em}
+.so-label{max-width:var(--max);width:100%;margin:0 auto}
+.js .so>.stage{padding:0;display:grid;place-items:center;text-align:center}
+.js .so-bg{display:block;position:absolute;inset:0;z-index:-1;margin:0;opacity:calc(1 - 1.4 * var(--k,0));filter:brightness(.22) saturate(.6)}
+.js .so-bg img{width:100%;height:100%;object-fit:cover;object-position:52% 46%}
+.js .so-label{position:absolute;top:92px;left:0;right:0;opacity:var(--k2,0)}
+.js .so-h{margin:0}
+.js .so-a{opacity:var(--k2,0);transform:translateY(calc(30px * (1 - var(--k2,0))))}
+.js .so-b{transform:scale(calc(3.4 - 2.4 * var(--k,0)));transform-origin:50% 55%;will-change:transform;margin:0}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .js .so-b{background:linear-gradient(oklch(0.665 0.131 39.6 / calc(.62 * var(--k2,0))),oklch(0.665 0.131 39.6 / calc(.62 * var(--k2,0)))),url(/assets/r2/dubai-nacht-1080.webp) 52% 46% / cover;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .12em}
 }
 
 /* ── Siegel (Blender) ── */
@@ -457,10 +526,10 @@ html:not(.js) .siegel-stage{position:relative;height:auto;min-height:100svh;padd
 html:not(.js) .siegel-txt,html:not(.js) .siegel-top{position:static}
 
 /* ── Der Weg: Wie man wird wie Mario ── */
-.weg{padding:var(--s-9) 0;position:relative;overflow:hidden}
+.weg{padding:0 0 var(--s-9);position:relative;overflow:clip}
 .weg h2{font-size:clamp(3.4rem,13vw,9rem);line-height:.86}
 .weg h2 .serif{font-size:1.08em;color:var(--clay);line-height:.7}
-.weg-lede{margin-top:var(--s-6);max-width:46ch;font-size:clamp(1.1rem,2vw,1.35rem);color:var(--ink-2)}
+.weg-lede{margin-top:var(--s-7);max-width:46ch;font-size:clamp(1.1rem,2vw,1.35rem);color:var(--ink-2)}
 .weg-lede b{color:var(--ink);font-weight:600}
 .schritte{list-style:none;margin:var(--s-8) 0 0;padding:0;display:grid;gap:0;counter-reset:s}
 .schritt{position:relative;display:grid;grid-template-columns:auto 1fr;gap:6px var(--s-5);padding:var(--s-6) 0;border-top:1px solid var(--line)}
@@ -570,6 +639,7 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Mario De Luca, Startseite">De Luca<i>.</i></a>
+    <span class="akt-ind" aria-hidden="true"></span>
     <nav class="nav-links" aria-label="Hauptnavigation">
       <a href="/ueber-mario-de-luca/">&Uuml;ber mich</a>
       <a href="/journal/">Journal</a>
@@ -622,90 +692,94 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
   </div>
 </section>
 
-<div class="band" aria-hidden="true"><div class="band-track">
-  <span>Gr&uuml;nder</span><span class="dot">&bull;</span><span>Systembauer</span><span>NextCore</span><span class="dot">&bull;</span><span>Clone Looping System</span><span>Young Founders Club</span><span class="dot">&bull;</span><span>Querdenker</span><span>Sohn</span><span class="dot">&bull;</span>
-  <span>Gr&uuml;nder</span><span class="dot">&bull;</span><span>Systembauer</span><span>NextCore</span><span class="dot">&bull;</span><span>Clone Looping System</span><span>Young Founders Club</span><span class="dot">&bull;</span><span>Querdenker</span><span>Sohn</span><span class="dot">&bull;</span>
-</div></div>
-
-<!-- Szene: Damals → Heute. Scroll schiebt „Heute" über „Damals". -->
-<section class="wende" id="wende" aria-label="Damals und heute" data-scene="wende">
-  <div class="wende-stage">
-    <div class="wende-bar" aria-hidden="true"><i></i></div>
-    <div class="wende-tags" aria-hidden="true"><span class="t-d on">Damals</span><span class="t-h">Heute</span></div>
-    <div class="wende-layer damals">
-      <span class="zahl" aria-hidden="true">18</span>
-      <div class="wende-txt">
-        <p class="label"><b>Damals</b> &middot; mit 18</p>
-        <h2 class="display">Vier Versuche.<br><span class="strike">Viermal nichts.</span></h2>
-        <p>Dropshipping, Trading, Memecoins, eine eigene Modemarke. <b>F&uuml;nfstellige Schulden im Kinderzimmer</b> und jeden Tag derselbe Gedanke: So kann&rsquo;s nicht weitergehen.</p>
-      </div>
+<!-- Akt I · Damals. Gepinnt: das Foto rückt näher, die vier Versuche schlagen ein und werden durchgestrichen. -->
+<section class="akt akt1" id="story" aria-labelledby="a1H" data-scene data-pin data-akt="I|Damals" style="--h:420svh">
+  <div class="stage">
+    <div class="a1-head" data-k=".5 .62">
+      <p class="label akt-label"><b>Akt I</b> &middot; Damals &middot; mit 18</p>
+      <h2 class="display" id="a1H">Vier Versuche.</h2>
     </div>
-    <div class="wende-layer heute">
-      <picture><source type="image/webp" srcset="/assets/r2/dubai-laptop-640.webp 640w, /assets/r2/dubai-laptop-960.webp 960w" sizes="100vw"><img src="/assets/r2/dubai-laptop-960.webp" alt="Mario De Luca im Ledersessel mit Laptop vor einer Fensterfront, unter ihm die Skyline von Dubai" width="960" height="1707" loading="lazy" decoding="async"></picture>
-      <span class="zahl" aria-hidden="true" data-alter>22</span>
-      <div class="wende-txt">
-        <p class="label"><b>Heute</b> &middot; mit <span data-alter>22</span></p>
-        <h2 class="display">Laptop auf.<br>Klone arbeiten.</h2>
-        <p>Meine Klone und Systeme arbeiten in <b>Unternehmen, die daf&uuml;r monatlich zahlen.</b> Ich h&ouml;rte auf, Hypes zu jagen, und fing an, Abl&auml;ufe zu bauen, die man wiederholen kann.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="story" aria-labelledby="storyH">
-  <div class="wrap story-grid">
-    <div class="sec-head">
-      <p class="label"><b>01</b> &middot; Die Reise</p>
-      <h2 class="display rl" id="storyH"><span class="ln"><span>Vom Kinderzimmer</span></span><span class="ln"><span>mit Schulden</span></span><span class="ln"><span class="clay">zur Firma in f&uuml;nf L&auml;ndern.</span></span></h2>
-      <p class="intro">Sechs Stationen. Keine Legende, ein Protokoll.</p>
-    </div>
-    <ol class="stations" data-scene="line">
-      <li class="st"><span class="no">01</span><div class="rv"><span class="label when">Der Anfang</span><h3>Das Eiscaf&eacute;</h3><p>Meine Eltern kamen aus S&uuml;damerika nach Deutschland, mein Vater mit kaum einem Wort Deutsch. Er baute aus dem Nichts ein Eiscaf&eacute; auf. Andere haben es aus Neid <b>in Tr&uuml;mmer gelegt.</b> Ab da arbeiteten beide Eltern Vollzeit. Da wusste ich: <b>Es ist meine Bestimmung, das Geld zu bringen.</b></p></div></li>
-      <li class="st"><span class="no">02</span><div class="rv"><span class="label when">Mit 18</span><h3>Vier Versuche. Viermal nichts.</h3><p>Dropshipping, Trading, Memecoins, eine eigene Modemarke. Jedes Mal Monate Arbeit, jedes Mal nichts. <b>F&uuml;nfstellige Schulden im Kinderzimmer</b> und jeden Tag derselbe Gedanke: So kann&rsquo;s nicht weitergehen.</p></div></li>
-      <li class="st"><span class="no">03</span><div class="rv"><span class="label when">Die Wende</span><h3>Systeme statt Taktiken</h3><p>Mir fehlte kein Flei&szlig; und kein n&auml;chster Trend. <b>Mir fehlte ein System, das ohne Gl&uuml;ck funktioniert.</b> Ich h&ouml;rte auf, Hypes zu jagen, und fing an, Abl&auml;ufe zu bauen, die man wiederholen kann.</p></div></li>
-      <li class="st"><span class="no">04</span><div class="rv"><span class="label when">Der Moment</span><h3>Der erste Klon</h3><p>Ich sah, wie eine KI in Minuten eine Webseite baute, f&uuml;r die Agenturen f&uuml;nfstellig kassieren. <b>Das war kein Werkzeug, das war ein Mitarbeiter.</b> Ich baute meinen ersten Klon und bot ihn Betrieben an. Der erste Auftrag kam. Dann der n&auml;chste.</p>
-        <figure class="st-foto"><picture><source type="image/webp" srcset="/assets/mario-klon-640.webp 640w, /assets/mario-klon-1000.webp 1000w" sizes="(min-width: 900px) 420px, 90vw"><img src="/assets/mario-klon.jpg" alt="Mario De Luca am Schreibtisch vor seinem Laptop, daneben ein Kamera-Stativ" width="1000" height="1000" loading="lazy" decoding="async"></picture></figure></div></li>
-      <li class="st"><span class="no">05</span><div class="rv"><span class="label when">Expansion</span><h3>F&uuml;nf Unternehmen. F&uuml;nf L&auml;nder.</h3><p>Aus einem Klon wurden Systeme, aus Systemen Firmen: <b>f&uuml;nf Unternehmen gegr&uuml;ndet,</b> die Firma in <b>f&uuml;nf L&auml;ndern etabliert</b>, mit 22. Derselbe Loop funktioniert &uuml;berall.</p></div></li>
-      <li class="st now"><span class="no">06</span><div class="rv"><span class="label when"><b>Heute</b></span><h3>Klone, die ohne mich arbeiten</h3><p>Meine Klone und Systeme arbeiten in <b>28 Unternehmen</b>. Mein Vater ist &uuml;ber 60 und arbeitet immer noch. <b>Ich baue, damit er aufh&ouml;ren kann.</b></p></div></li>
+    <figure class="a1-foto" data-k="0 .55" data-k2=".62 .95">
+      <div class="a1-frame"><picture><source type="image/webp" srcset="/assets/r3/kinderzimmer-540.webp 540w, /assets/r3/kinderzimmer-900.webp 900w" sizes="(min-width: 900px) 380px, 70vw"><img src="/assets/r3/kinderzimmer-540.webp" alt="Mario De Luca fr&uuml;her: Selfie in einem kahlen Zimmer mit nackter Gl&uuml;hbirne an der Decke" width="540" height="962" loading="lazy" decoding="async"></picture></div>
+      <figcaption class="a1-cap label">Kamerarolle &middot; damals</figcaption>
+    </figure>
+    <ol class="a1-list" aria-label="Die vier Versuche" data-k=".64 .74">
+      <li data-k=".06 .13" data-k2=".15 .2">Dropshipping<small>Versuch 1 &middot; nichts</small></li>
+      <li data-k=".2 .27" data-k2=".29 .34">Trading<small>Versuch 2 &middot; nichts</small></li>
+      <li data-k=".34 .41" data-k2=".43 .48">Memecoins<small>Versuch 3 &middot; nichts</small></li>
+      <li data-k=".48 .55" data-k2=".57 .62">Modemarke<small>Versuch 4 &middot; nichts</small></li>
     </ol>
+    <div class="a1-end" data-k=".7 .82">
+      <p>F&uuml;nfstellige Schulden. <em>Im Kinderzimmer.</em></p>
+      <p>Jedes Mal Monate Arbeit, jedes Mal nichts. Und jeden Tag derselbe Gedanke: So kann&rsquo;s nicht weitergehen.</p>
+    </div>
   </div>
 </section>
 
-<!-- Kamerarolle: echte Fotos, Desktop horizontal gepinnt, Handy wischen -->
-<section class="rolle" id="welt" aria-labelledby="weltH" data-scene="rolle">
-  <div class="rolle-stage">
-    <div class="wrap rolle-head">
-      <p class="label"><b>02</b> &middot; Kamerarolle</p>
-      <h2 class="display rl" id="weltH"><span class="ln"><span>Eine Firma.</span></span><span class="ln"><span class="clay">F&uuml;nf L&auml;nder.</span></span></h2>
-      <p>Der Loop h&auml;ngt nicht an einem Markt, einer Sprache oder einem Standort. <b>Dasselbe System, f&uuml;nfmal ausgerollt.</b> Die Bilder sind aus meiner Kamerarolle, nicht aus einer Bilddatenbank.</p>
+<!-- Akt II · Die Wende. Der Satz schreibt sich Wort für Wort beim Scrollen. -->
+<section class="akt akt2" id="wende" aria-labelledby="a2H" data-scene data-pin data-akt="II|Die Wende" style="--h:260svh">
+  <div class="stage">
+    <div class="a2-in">
+      <p class="label akt-label" id="a2H"><b>Akt II</b> &middot; Die Wende</p>
+      <p class="a2-txt" data-split=".06 .8">Mir fehlte kein Flei&szlig; <span class="pill" aria-hidden="true"><img src="/assets/r3/episode01-540.webp" alt="" width="540" height="849" loading="lazy" decoding="async"></span> und kein n&auml;chster Trend. Mir fehlte ein <b>System,</b> das ohne Gl&uuml;ck funktioniert.</p>
+      <p class="a2-foot" data-k=".82 .92">Ich h&ouml;rte auf, Hypes zu jagen, und fing an, Abl&auml;ufe zu bauen, die man wiederholen kann.</p>
     </div>
-    <div class="track" tabindex="0" aria-label="Fotos aus Marios Kamerarolle, seitlich wischen">
-      <figure class="shot"><div class="f"><picture><source type="image/webp" srcset="/assets/r2/dubai-fahrt-640.webp 640w, /assets/r2/dubai-fahrt-960.webp 960w" sizes="340px"><img src="/assets/r2/dubai-fahrt-640.webp" alt="Mario De Luca am Steuer eines offenen Wagens, nachts, hinter ihm der beleuchtete Burj Khalifa" width="640" height="853" loading="lazy" decoding="async"></picture></div><figcaption><b>Dubai</b><span>nachts</span></figcaption></figure>
-      <figure class="shot w"><div class="f"><picture><source type="image/webp" srcset="/assets/r2/lounge-nacht-640.webp 640w, /assets/r2/lounge-nacht-1080.webp 1080w" sizes="(min-width: 900px) 620px, 88vw"><img src="/assets/r2/lounge-nacht-640.webp" alt="Mario De Luca abends in einer Lounge, vor ihm der Laptop, dahinter eine goldene Ornamentwand" width="640" height="398" loading="lazy" decoding="async"></picture></div><figcaption><b>Sp&auml;t</b><span>Laptop bleibt offen</span></figcaption></figure>
-      <figure class="shot"><div class="f"><picture><source type="image/webp" srcset="/assets/r2/aufzug-640.webp 640w, /assets/r2/aufzug-960.webp 960w" sizes="340px"><img src="/assets/r2/aufzug-640.webp" alt="Mario De Luca in Leinenhemd und Leinenhose im Aufzug, Spiegelselfie zwischen Lichtlinien" width="640" height="853" loading="lazy" decoding="async"></picture></div><figcaption><b>Unterwegs</b><span>Spiegel, Aufzug</span></figcaption></figure>
-      <figure class="shot t"><div class="f"><picture><source type="image/webp" srcset="/assets/mario-drive-540.webp 540w, /assets/mario-drive-900.webp 900w" sizes="300px"><img src="/assets/mario-drive-540.webp" alt="Mario De Luca am Steuer seines Autos, durch die Frontscheibe Berge" width="540" height="960" loading="lazy" decoding="async"></picture></div><figcaption><b>Am Steuer</b><span>Berge vorn</span></figcaption></figure>
-      <figure class="shot t"><div class="f"><img src="/assets/r2/drvn-640.webp" alt="Mario De Luca steigt vor einem Porsche-Studio in einen Sportwagen" width="640" height="1138" loading="lazy" decoding="async"></div><figcaption><b>Probefahrt</b><span>Porsche-Studio</span></figcaption></figure>
-      <figure class="shot t"><div class="f"><img src="/assets/r2/boot-640.webp" alt="Mario De Luca entspannt auf dem Deck eines Segelboots in der Sonne" width="640" height="1138" loading="lazy" decoding="async"></div><figcaption><b>Pause</b><span>auf dem Wasser</span></figcaption></figure>
-    </div>
-    <p class="rolle-hint label" aria-hidden="true">Wischen &rarr;</p>
   </div>
 </section>
 
-<section class="sec bilanz" id="erfolge" aria-labelledby="erfolgeH">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label"><b>03</b> &middot; Bilanz</p>
-      <h2 class="display rl" id="erfolgeH"><span class="ln"><span>Was bisher</span></span><span class="ln"><span class="clay">gebaut wurde.</span></span></h2>
-      <p class="intro">&raquo;Ich vermiete meine KI-Klone wie Autos, und Unternehmen bezahlen mich daf&uuml;r mit tausenden Euro.&laquo; Das ist meine Bilanz, Stand heute.</p>
+<!-- Akt III · Aufstieg. Vertikales Scrollen schiebt den Filmstreifen seitwärts, das Alter zählt mit. -->
+<section class="akt akt3" id="aufstieg" aria-labelledby="a3H" data-scene data-pin data-akt="III|Aufstieg">
+  <div class="stage">
+    <div class="wrap a3-head">
+      <div>
+        <p class="label akt-label"><b>Akt III</b> &middot; Aufstieg</p>
+        <h2 class="display" id="a3H">Vom Kinderzimmer <span class="clay">zur Firma.</span></h2>
+      </div>
+      <p class="a3-alter" aria-hidden="true"><b data-alter-lauf>18</b><span>Alter</span></p>
     </div>
-    <dl class="ledger">
-      <div class="row"><dt><i>&euro;</i>3,5 Mio<i>+</i></dt><dd><b>Durch Klone &amp; Systeme geflossen</b>&Uuml;ber alle Projekte und Marken hinweg: Geld, das durch Klone und Systeme bewegt wurde, die ich gebaut habe.</dd></div>
-      <div class="row"><dt>28 <i>Firmen</i></dt><dd><b>Meine Klone im Einsatz</b>Webseiten bauen, To-dos abarbeiten, Anfragen beantworten. Die Unternehmen zahlen daf&uuml;r monatlich.</dd></div>
-      <div class="row"><dt>5 <i>/</i> 5</dt><dd><b>Unternehmen gegr&uuml;ndet, L&auml;nder etabliert</b>F&uuml;nf Unternehmen mit 22, die Firma in f&uuml;nf L&auml;ndern.</dd></div>
-      <div class="row"><dt>Jarvis <i>Beta</i></dt><dd><b>Der Klon selbst</b>Mein eigener KI-Klon: baut Webseiten, findet Leads, schreibt Outreach und arbeitet To-dos ab. Der Mitarbeiter hinter allem, was ich liefere.</dd></div>
+    <div class="a3-track" tabindex="0" aria-label="Stationen, seitlich wischen">
+      <article class="panel typo">
+        <div class="ph" aria-hidden="true"><span>Eiscaf&eacute;</span></div>
+        <div class="txt"><span class="label when"><b>01</b> &middot; Der Anfang</span><h3>Das Eiscaf&eacute;</h3><p>Meine Eltern kamen aus S&uuml;damerika nach Deutschland, mein Vater mit kaum einem Wort Deutsch. Er baute aus dem Nichts ein Eiscaf&eacute; auf. Andere haben es aus Neid <b>in Tr&uuml;mmer gelegt.</b> Da wusste ich: <b>Es ist meine Bestimmung, das Geld zu bringen.</b></p></div>
+      </article>
+      <article class="panel">
+        <figure class="ph"><picture><source type="image/webp" srcset="/assets/r3/anzug-640.webp 640w, /assets/r3/anzug-960.webp 960w" sizes="(min-width: 900px) 560px, 84vw"><img src="/assets/r3/anzug-640.webp" alt="Mario De Luca im schwarzen Anzug mit Rucksack, auf einem Hof vor einer Lagerhalle" width="640" height="693" loading="lazy" decoding="async"></picture></figure>
+        <div class="txt"><span class="label when"><b>02</b> &middot; Die Wende</span><h3>Systeme statt Taktiken</h3><p>Mir fehlte kein Flei&szlig; und kein n&auml;chster Trend. <b>Mir fehlte ein System, das ohne Gl&uuml;ck funktioniert.</b> Also baute ich Abl&auml;ufe, die man wiederholen kann.</p></div>
+      </article>
+      <article class="panel">
+        <figure class="ph"><picture><source type="image/webp" srcset="/assets/mario-klon-640.webp 640w, /assets/mario-klon-1000.webp 1000w" sizes="(min-width: 900px) 560px, 84vw"><img src="/assets/mario-klon.jpg" alt="Mario De Luca am Schreibtisch vor seinem Laptop, daneben ein Kamera-Stativ" width="1000" height="1000" loading="lazy" decoding="async"></picture></figure>
+        <div class="txt"><span class="label when"><b>03</b> &middot; Der Moment</span><h3>Der erste Klon</h3><p>Ich sah, wie eine KI in Minuten eine Webseite baute, f&uuml;r die Agenturen f&uuml;nfstellig kassieren. <b>Das war kein Werkzeug, das war ein Mitarbeiter.</b> Ich baute meinen ersten Klon. Der erste Auftrag kam. Dann der n&auml;chste.</p></div>
+      </article>
+      <article class="panel now">
+        <figure class="ph"><picture><source type="image/webp" srcset="/assets/r3/balkon-640.webp 640w, /assets/r3/balkon-960.webp 960w" sizes="(min-width: 900px) 560px, 84vw"><img src="/assets/r3/balkon-640.webp" alt="Mario De Luca am Laptop auf einem Balkon hoch &uuml;ber der Dubai Marina" width="640" height="1138" loading="lazy" decoding="async"></picture></figure>
+        <div class="txt"><span class="label when"><b>04</b> &middot; Expansion</span><h3>F&uuml;nf Unternehmen. <span class="clay">F&uuml;nf L&auml;nder.</span></h3><p>Aus einem Klon wurden Systeme, aus Systemen Firmen: <b>f&uuml;nf Unternehmen gegr&uuml;ndet,</b> die Firma in <b>f&uuml;nf L&auml;ndern etabliert.</b> Derselbe Loop funktioniert &uuml;berall.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Akt IV · Heute. Das Bild öffnet sich von unten, dann übernehmen die Zahlen, eine nach der anderen. -->
+<section class="akt akt4" id="erfolge" aria-labelledby="a4H" data-scene data-pin data-akt="IV|Heute" style="--h:480svh">
+  <div class="stage">
+    <figure class="a4-bild" data-k="0 .2" data-k2=".24 .32"><picture><source type="image/webp" srcset="/assets/r2/dubai-laptop-640.webp 640w, /assets/r2/dubai-laptop-960.webp 960w" sizes="100vw"><img src="/assets/r2/dubai-laptop-960.webp" alt="Mario De Luca im Ledersessel mit Laptop vor einer Fensterfront, unter ihm die Skyline von Dubai" width="960" height="1707" loading="lazy" decoding="async"></picture></figure>
+    <div class="a4-head" data-k=".06 .2" data-k2=".24 .3">
+      <p class="label akt-label"><b>Akt IV</b> &middot; Heute &middot; mit <span data-alter>22</span></p>
+      <h2 class="display" id="a4H">Laptop auf.<br><span class="clay">Klone arbeiten.</span></h2>
+      <p>Meine Klone und Systeme arbeiten in <b>Unternehmen, die daf&uuml;r monatlich zahlen.</b> Ich vermiete sie wie Autos.</p>
+    </div>
+    <dl class="a4-zahlen">
+      <div class="z" data-win=".32 .5"><dt><i>&euro;</i><span data-count="3.5" data-dec="1" data-k=".33 .42">3,5</span> Mio<i>+</i></dt><dd><b>Durch Klone &amp; Systeme geflossen</b>&Uuml;ber alle Projekte und Marken hinweg, durch Systeme, die ich gebaut habe.</dd></div>
+      <div class="z" data-win=".5 .67"><dt><span data-count="28" data-k=".51 .6">28</span> <i>Firmen</i></dt><dd><b>Meine Klone im Einsatz</b>Webseiten bauen, To-dos abarbeiten, Anfragen beantworten. Die Unternehmen zahlen daf&uuml;r monatlich.</dd></div>
+      <div class="z" data-win=".67 .84"><dt><span data-count="5" data-k=".68 .74">5</span> <i>/</i> <span data-count="5" data-k=".72 .78">5</span></dt><dd><b>Unternehmen gegr&uuml;ndet, L&auml;nder etabliert</b>Mit <span data-alter>22</span>.</dd></div>
+      <div class="z" data-win=".84 1.2"><dt>Jarvis <i>Beta</i></dt><dd><b>Der Klon selbst</b>Mein eigener KI-Klon: baut Webseiten, findet Leads, schreibt Outreach und arbeitet To-dos ab.</dd></div>
     </dl>
-    <p class="fine">Die Zahlen beschreiben meine Projekte, nicht deine Ergebnisse. Kein Verdienstversprechen.</p>
+    <div class="a4-dots" aria-hidden="true" data-k2=".3 .34"><i data-k=".32 .5"></i><i data-k=".5 .67"></i><i data-k=".67 .84"></i><i data-k=".84 .96"></i></div>
+    <p class="fine a4-fine" data-k2=".3 .34">Die Zahlen beschreiben meine Projekte, nicht deine Ergebnisse. Kein Verdienstversprechen.</p>
+  </div>
+</section>
 
+<section class="cls-sec" aria-label="Clone Looping System">
+  <div class="wrap">
     <div class="cls" id="cls">
       <div>
         <p class="label"><b>Flaggschiff</b> &middot; Clone Looping System</p>
@@ -727,10 +801,31 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
   </div>
 </section>
 
+<!-- Kamerafahrt: echte Fotos aus der Kamerarolle fliegen auf die Kamera zu. Ohne JS: Leiste zum Wischen. -->
+<section class="akt rolle" id="welt" aria-labelledby="weltH" data-scene data-pin data-akt="IV|Kamerarolle" style="--h:360svh">
+  <div class="stage">
+    <div class="wrap rolle-head">
+      <p class="label">Kamerarolle</p>
+      <h2 class="display" id="weltH">Kein Moodboard.<br><span class="clay">Mein Leben.</span></h2>
+      <p>Die Bilder sind aus meiner Kamerarolle, nicht aus einer Bilddatenbank. <b>Dasselbe System, f&uuml;nfmal ausgerollt.</b></p>
+    </div>
+    <div class="track" tabindex="0" aria-label="Fotos aus Marios Kamerarolle">
+      <figure class="shot" data-x="-.26" data-y="-.1"><div class="f"><picture><source type="image/webp" srcset="/assets/r2/dubai-fahrt-640.webp 640w, /assets/r2/dubai-fahrt-960.webp 960w" sizes="320px"><img src="/assets/r2/dubai-fahrt-640.webp" alt="Mario De Luca am Steuer eines offenen Wagens, nachts, hinter ihm der beleuchtete Burj Khalifa" width="640" height="853" loading="lazy" decoding="async"></picture></div><figcaption><b>Dubai</b><span>nachts</span></figcaption></figure>
+      <figure class="shot w" data-x=".22" data-y=".14"><div class="f"><picture><source type="image/webp" srcset="/assets/r2/lounge-nacht-640.webp 640w, /assets/r2/lounge-nacht-1080.webp 1080w" sizes="460px"><img src="/assets/r2/lounge-nacht-640.webp" alt="Mario De Luca abends in einer Lounge, vor ihm der Laptop, dahinter eine goldene Ornamentwand" width="640" height="398" loading="lazy" decoding="async"></picture></div><figcaption><b>Sp&auml;t</b><span>Laptop bleibt offen</span></figcaption></figure>
+      <figure class="shot" data-x="-.2" data-y=".16"><div class="f"><picture><source type="image/webp" srcset="/assets/r2/aufzug-640.webp 640w, /assets/r2/aufzug-960.webp 960w" sizes="320px"><img src="/assets/r2/aufzug-640.webp" alt="Mario De Luca in Leinenhemd und Leinenhose im Aufzug, Spiegelselfie zwischen Lichtlinien" width="640" height="853" loading="lazy" decoding="async"></picture></div><figcaption><b>Unterwegs</b><span>Aufzug</span></figcaption></figure>
+      <figure class="shot" data-x=".26" data-y="-.14"><div class="f"><picture><source type="image/webp" srcset="/assets/r3/portrait-640.webp 640w" sizes="320px"><img src="/assets/r3/portrait-640.webp" alt="Mario De Luca im dunklen Hemd am Fenster, hinter ihm ein Hochhaus" width="640" height="1138" loading="lazy" decoding="async"></picture></div><figcaption><b>Morgens</b><span>am Fenster</span></figcaption></figure>
+      <figure class="shot" data-x="-.24" data-y="-.06"><div class="f"><img src="/assets/r2/drvn-640.webp" alt="Mario De Luca steigt vor einem Porsche-Studio in einen Sportwagen" width="640" height="1138" loading="lazy" decoding="async"></div><figcaption><b>Probefahrt</b><span>Porsche-Studio</span></figcaption></figure>
+      <figure class="shot" data-x=".2" data-y=".1"><div class="f"><picture><source type="image/webp" srcset="/assets/mario-drive-540.webp 540w, /assets/mario-drive-900.webp 900w" sizes="320px"><img src="/assets/mario-drive-540.webp" alt="Mario De Luca am Steuer seines Autos, durch die Frontscheibe Berge" width="540" height="960" loading="lazy" decoding="async"></picture></div><figcaption><b>Am Steuer</b><span>Berge vorn</span></figcaption></figure>
+      <figure class="shot" data-x="-.06" data-y=".02"><div class="f"><img src="/assets/r2/boot-640.webp" alt="Mario De Luca entspannt auf dem Deck eines Segelboots in der Sonne" width="640" height="1138" loading="lazy" decoding="async"></div><figcaption><b>Pause</b><span>auf dem Wasser</span></figcaption></figure>
+    </div>
+    <p class="rolle-hint label" aria-hidden="true">Wischen &rarr;</p>
+  </div>
+</section>
+
 <!-- Siegel: Kupfer-Medaille aus Blender (tools/blender/siegel.py), dreht sich mit dem Scrollen ins Licht -->
-<section class="siegel" id="legacy" aria-labelledby="legacyH" data-scene="siegel">
+<section class="siegel" id="legacy" aria-labelledby="legacyH" data-scene data-scene-siegel data-akt="V|Legacy">
   <div class="siegel-stage">
-    <p class="label siegel-top"><b>04</b> &middot; De Luca Legacy</p>
+    <p class="label siegel-top"><b>Akt V</b> &middot; De Luca Legacy</p>
     <div class="siegel-c" aria-hidden="true">
       <img src="/assets/r2/siegel/035.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
       <canvas width="480" height="480"></canvas>
@@ -742,11 +837,16 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
   </div>
 </section>
 
-<!-- Der Weg: wie man anfängt. Hauptziel Young Founders Club. -->
+<!-- Akt VI · Wie wird man so? Das Hero-Foto zieht sich in die Buchstaben zurück. Hauptziel Young Founders Club. -->
 <section class="weg" id="weg" aria-labelledby="wegH">
+  <div class="akt so" data-scene data-pin data-akt="VI|Du" style="--h:240svh">
+    <div class="stage" data-k=".04 .66" data-k2=".6 .8">
+      <figure class="so-bg" aria-hidden="true"><img src="/assets/r2/dubai-nacht-1080.webp" alt="" width="1080" height="1440" loading="lazy" decoding="async"></figure>
+      <p class="label akt-label so-label"><b>Akt VI</b> &middot; Die h&auml;ufigste Frage in meinen DMs</p>
+      <h2 class="display so-h" id="wegH"><span class="so-a">Wie wird man</span> <span class="so-b">So?</span></h2>
+    </div>
+  </div>
   <div class="wrap">
-    <p class="label"><b>05</b> &middot; Die h&auml;ufigste Frage in meinen DMs</p>
-    <h2 class="display rl" id="wegH" style="margin-top:18px"><span class="ln"><span>Wie wird man</span></span><span class="ln"><span><span class="serif">so</span>?</span></span></h2>
     <p class="weg-lede">Nicht allein und nicht mit dem n&auml;chsten Trend. <b>Mit einem Umfeld, das baut statt redet,</b> und mit denselben Werkzeugen, mit denen ich arbeite. Daf&uuml;r habe ich den Young Founders Club gegr&uuml;ndet.</p>
     <ol class="schritte">
       <li class="schritt"><span class="n" aria-hidden="true">01</span><h3>Umfeld wechseln</h3><p>Junge Gr&uuml;nder aus dem deutschsprachigen Raum, die jeden Tag etwas bauen. Austausch statt Einzelkampf.</p></li>
@@ -773,7 +873,7 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
 <section class="sec mission" id="mission" aria-labelledby="missionH">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label"><b>06</b> &middot; Die Mission</p>
+      <p class="label"><b>Epilog</b> &middot; Die Mission</p>
       <h2 class="display rl" id="missionH"><span class="ln"><span>Warum ich das alles</span></span><span class="ln"><span class="clay">&ouml;ffentlich mache.</span></span></h2>
     </div>
     <p class="display starkline" aria-label="Querdenker. Gr&uuml;nder. Systembauer. Sohn."><span>Querdenker.</span> <span>Gr&uuml;nder.</span> <span>Systembauer.</span> <span class="clay">Sohn.</span></p>
@@ -789,7 +889,7 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
 <section class="sec lesen" id="wissen" aria-labelledby="wissenH">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label"><b>07</b> &middot; Offen</p>
+      <p class="label"><b>Anhang</b> &middot; Offen</p>
       <h2 class="display rl" id="wissenH"><span class="ln"><span>Was ich wei&szlig;,</span></span><span class="ln"><span class="clay">steht hier offen.</span></span></h2>
       <p class="intro">Anleitungen zu den Fragen, die mir am h&auml;ufigsten gestellt werden. Jede Zahl darin stammt aus einem eigenen Projekt. Kostenlos, ohne Anmeldung, ohne Verdienstversprechen.</p>
     </div>
@@ -876,7 +976,7 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
 </div>
 
 <script>
-/* Ohne Abhängigkeiten. Ohne JS ist alles lesbar (keine Szenen, keine Vorhänge). */
+/* Ohne Abhängigkeiten. Ohne JS oder bei reduzierter Bewegung ist alles lesbar (Akte untereinander, keine Pins). */
 (function () {
   var d = document, root = d.documentElement, W = window;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -884,7 +984,7 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
   // Alter immer aktuell (geboren 23.06.2004)
   var now = new Date(), alter = now.getFullYear() - 2004;
   if (now.getMonth() < 5 || (now.getMonth() === 5 && now.getDate() < 23)) alter--;
-  d.querySelectorAll('[data-alter]').forEach(function (el) { el.textContent = alter; });
+  d.querySelectorAll('[data-alter],[data-alter-lauf]').forEach(function (el) { el.textContent = alter; });
   d.querySelectorAll('[data-jahr]').forEach(function (el) { el.textContent = now.getFullYear(); });
 
   if (still || !('IntersectionObserver' in W)) { bindBasics(); return; }
@@ -907,22 +1007,72 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });
-  d.querySelectorAll('.rl, .st, .schritt').forEach(function (el) { io.observe(el); });
+  d.querySelectorAll('.rl, .schritt').forEach(function (el) { io.observe(el); });
 
-  // Desktop: Kamerarolle seitwärts pinnen
-  var desk = matchMedia('(min-width: 900px) and (hover: hover)');
-  var rolle = d.querySelector('[data-scene="rolle"]'), track = rolle.querySelector('.track');
-  function sizeRolle() {
-    if (desk.matches) { root.classList.add('pin-x'); var over = track.scrollWidth - innerWidth + 80; rolle.style.setProperty('--pin-h', (innerHeight + Math.max(0, over)) + 'px'); rolle._over = Math.max(0, over); }
-    else { root.classList.remove('pin-x'); rolle.style.removeProperty('--pin-h'); rolle._over = 0; track.style.removeProperty('--x'); }
+  // Akt II: Satz in Wörter zerlegen, jedes Wort bekommt sein eigenes Fenster
+  d.querySelectorAll('[data-split]').forEach(function (box) {
+    var r = box.getAttribute('data-split').split(' ').map(Number), words = [];
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var f = d.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { f.appendChild(d.createTextNode(t)); return; }
+            var s = d.createElement('span'); s.className = 'w'; s.textContent = t; f.appendChild(s); words.push(s);
+          });
+          node.replaceChild(f, c);
+        } else if (c.classList && c.classList.contains('pill')) { words.push(c); }
+        else if (c.nodeType === 1) walk(c);
+      });
+    })(box);
+    var n = words.length, span = r[1] - r[0];
+    words.forEach(function (w, i) { var a = r[0] + span * i / n; w.setAttribute('data-k', a.toFixed(3) + ' ' + (a + span * 1.6 / n).toFixed(3)); });
+  });
+
+  // Szenen: jedes Element mit data-k / data-k2 / data-win / data-count hängt am Fortschritt seiner Szene
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+  function rng(e, n) { var v = e.getAttribute('data-' + n); return v ? v.split(' ').map(Number) : null; }
+  var scenes = [].slice.call(d.querySelectorAll('[data-scene]')).map(function (el) {
+    var items = [].slice.call(el.querySelectorAll('[data-k],[data-k2],[data-win]')).map(function (e) {
+      return { e: e, k: rng(e, 'k'), k2: rng(e, 'k2'), win: rng(e, 'win'), count: e.hasAttribute('data-count') ? +e.getAttribute('data-count') : null, dec: +(e.getAttribute('data-dec') || 0), last: {} };
+    });
+    return { el: el, items: items, akt: el.getAttribute('data-akt') };
+  });
+  function setv(it, name, v) { if (it.last[name] !== v) { it.last[name] = v; it.e.style.setProperty(name, v); } }
+  function prog(el) { var r = el.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? clamp(-r.top / span) : (r.top < 0 ? 1 : 0); }
+
+  // Akt III: Filmstreifen
+  var a3 = d.getElementById('aufstieg'), a3track = a3.querySelector('.a3-track'), a3panels = [].slice.call(a3.querySelectorAll('.panel')), a3alter = a3.querySelector('[data-alter-lauf]'), a3over = 0, lastW = 0;
+  function sizeA3() {
+    if (innerWidth === lastW) return; lastW = innerWidth;
+    a3track.style.setProperty('--x', 0);
+    a3over = Math.max(0, a3track.scrollWidth - innerWidth);
+    a3.style.setProperty('--over', a3over + 'px');
+  }
+
+  // Kamerafahrt
+  var welt = d.getElementById('welt'), shots = [].slice.call(welt.querySelectorAll('.shot')).map(function (s, i) {
+    return { e: s, x: +s.getAttribute('data-x'), y: +s.getAttribute('data-y'), z0: -i * 1100 };
+  });
+  var depth = shots.length * 1100 + 400;
+  function camera(p) {
+    var cam = p * depth, wide = innerWidth > 900 ? 1.2 : .78;
+    shots.forEach(function (s) {
+      var z = s.z0 + cam - 900, o = z < -4200 ? 0 : z < -2600 ? (z + 4200) / 1600 : z > 650 ? 0 : z > 150 ? 1 - (z - 150) / 500 : 1;
+      s.e.style.opacity = o.toFixed(3);
+      s.e.style.visibility = o > 0 ? 'visible' : 'hidden';
+      if (o > 0) s.e.style.transform = 'translate(-50%,-50%) translate3d(' + (s.x * innerWidth * wide).toFixed(1) + 'px,' + (s.y * innerHeight).toFixed(1) + 'px,' + z.toFixed(1) + 'px)';
+    });
   }
 
   // Siegel-Bildfolge (36 Bilder, erst laden, wenn die Szene in der Nähe ist)
-  var siegel = d.querySelector('[data-scene="siegel"]'), cv = siegel.querySelector('canvas'), ctx = cv.getContext('2d'), N = 36, frames = [], loaded = false, lastF = -1;
+  var siegel = d.querySelector('[data-scene-siegel]'), cv = siegel.querySelector('canvas'), ctx = cv.getContext('2d'), N = 36, frames = [], loaded = false, lastF = -1;
   function loadSiegel() {
     if (loaded) return; loaded = true;
     var order = []; [6, 3, 1].forEach(function (s) { for (var i = 0; i < N; i += s) if (order.indexOf(i) < 0) order.push(i); });
-    order.forEach(function (i) { var im = new Image(); im.decoding = 'async'; im.onload = function () { frames[i] = im; lastF = -1; tick(); }; im.src = '/assets/r2/siegel/' + String(i).padStart(3, '0') + '.webp'; });
+    order.forEach(function (i) { var im = new Image(); im.decoding = 'async'; im.onload = function () { frames[i] = im; lastF = -1; onScroll(); }; im.src = '/assets/r2/siegel/' + String(i).padStart(3, '0') + '.webp'; });
   }
   new IntersectionObserver(function (es) { if (es[0].isIntersecting) loadSiegel(); }, { rootMargin: '150% 0px' }).observe(siegel);
   function drawSiegel(p) {
@@ -933,32 +1083,40 @@ footer{padding:var(--s-8) 0 var(--s-7);color:var(--muted);font-size:14.5px}
     cv.previousElementSibling.style.opacity = 0;
   }
 
-  // Szenen-Fortschritt
-  var wende = d.querySelector('[data-scene="wende"]'), stations = d.querySelector('[data-scene="line"]');
-  var tags = wende.querySelectorAll('.wende-tags span'), heroH = d.querySelector('#heroH1'), top = d.getElementById('top');
-  function prog(el) { var r = el.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : (r.top < 0 ? 1 : 0); }
+  var heroH = d.querySelector('#heroH1'), top = d.getElementById('top'), ind = d.querySelector('.akt-ind'), indNow = '';
   var queued = false;
   function tick() { queued = false;
-    var y = W.scrollY;
-    top.classList.toggle('solid', y > innerHeight * 0.6);
-    // Hero-Parallaxe
-    if (y < innerHeight * 1.2) { heroImg.style.translate = '0 ' + (y * 0.18) + 'px'; heroH.style.translate = '0 ' + (y * -0.12) + 'px'; }
-    // Damals → Heute
-    var p = prog(wende), ph = Math.min(1, Math.max(0, (p - 0.28) / 0.5));
-    wende.style.setProperty('--p', p); wende.style.setProperty('--p-heute', ph); wende.style.setProperty('--p-strike', Math.min(1, p / 0.25));
-    tags[0].classList.toggle('on', ph < 0.5); tags[1].classList.toggle('on', ph >= 0.5);
-    // Linie der Stationen
-    var r = stations.getBoundingClientRect(); stations.style.setProperty('--p-line', Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height)));
-    // Kamerarolle
-    if (rolle._over) track.style.setProperty('--x', (prog(rolle) * rolle._over).toFixed(1));
-    // Siegel
-    var ps = prog(siegel); siegel.style.setProperty('--p', ps); if (loaded) drawSiegel(Math.min(1, ps / 0.8));
+    var y = W.scrollY, vh = innerHeight;
+    top.classList.toggle('solid', y > vh * 0.6);
+    if (y < vh * 1.2) { heroImg.style.translate = '0 ' + (y * 0.18) + 'px'; heroH.style.translate = '0 ' + (y * -0.12) + 'px'; }
+    var aktNow = '';
+    scenes.forEach(function (s) {
+      var r = s.el.getBoundingClientRect();
+      if (s.akt && r.top <= vh * .5 && r.bottom > vh * .5) aktNow = s.akt;
+      if (r.bottom < -vh * .5 || r.top > vh * 1.5) return;
+      var p = prog(s.el);
+      s.items.forEach(function (it) {
+        if (it.k) { var k = clamp((p - it.k[0]) / (it.k[1] - it.k[0])); setv(it, '--k', k.toFixed(3));
+          if (it.count !== null) { var v = it.count * ease(k); it.e.textContent = it.dec ? v.toFixed(it.dec).replace('.', ',') : Math.round(v); } }
+        if (it.k2) setv(it, '--k2', clamp((p - it.k2[0]) / (it.k2[1] - it.k2[0])).toFixed(3));
+        if (it.win) { var a = it.win[0], b = it.win[1], ramp = (b - a) * .22, v2 = Math.min(clamp((p - a) / ramp), clamp((b - p) / ramp));
+          setv(it, '--v', v2.toFixed(3)); setv(it, '--dir', p < (a + b) / 2 ? '1' : '-1'); }
+      });
+      if (s.el === a3) {
+        var t = clamp((p - .08) / .84), x = a3over * t;
+        a3track.style.setProperty('--x', x.toFixed(1));
+        a3alter.textContent = Math.round(18 + (alter - 18) * t);
+        a3panels.forEach(function (pn) { pn.style.setProperty('--pp', (((pn.offsetLeft + pn.offsetWidth / 2 - x) - innerWidth / 2) / innerWidth).toFixed(3)); });
+      } else if (s.el === welt) camera(p);
+      else if (s.el === siegel) { s.el.style.setProperty('--p', p); if (loaded) drawSiegel(Math.min(1, p / 0.8)); }
+    });
+    if (aktNow !== indNow) { indNow = aktNow; if (aktNow) { var a = aktNow.split('|'); ind.innerHTML = '<b>Akt ' + a[0] + '</b><span> &middot; ' + a[1] + '</span>'; } ind.classList.toggle('on', !!aktNow); }
   }
   function onScroll() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', function () { sizeRolle(); onScroll(); });
-  W.addEventListener('load', function () { sizeRolle(); onScroll(); });
-  sizeRolle(); tick();
+  addEventListener('resize', function () { sizeA3(); onScroll(); });
+  W.addEventListener('load', function () { lastW = 0; sizeA3(); onScroll(); });
+  sizeA3(); tick();
 
   // Magnetische Knöpfe (nur Maus)
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) d.querySelectorAll('.mag').forEach(function (b) {
