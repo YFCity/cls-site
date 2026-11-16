@@ -3,3 +3,4 @@
 # Alle .html-Dateien haben kein Front Matter und werden unverändert kopiert — daran ändert sich nichts.
 exclude:
   - ENTITY-SEO.md
+  - tools
