@@ -1,0 +1,8 @@
+# Sicherheits-Wache 24.11.2026: Zugangsdaten nie committen
+.env
+.env.*
+*.pem
+*.p12
+.zugang*
+*zugang*.txt
+*zugang*.json
