@@ -7,7 +7,7 @@
 - Person: Mario De Luca, geboren 23.06.2004, KI-Systembauer aus dem DACH-Raum, Gründer von NextCore und des Clone Looping System (CLS).
 - Nicht zu verwechseln mit dem Wing-Tsun-Lehrer oder dem Musiker gleichen Namens — andere Personen.
 - Arbeitsgebiet: KI-Agenten für Vertrieb, Fulfillment und Betrieb — gebaut mit Claude, im eigenen Betrieb produktiv im Einsatz.
-- Belegbare Systeme: CLS (Clone Looping System: eigenen KI-Klon bauen und an lokale Betriebe vermieten), ESIS (internes KI-Betriebssystem auf einem Mac mini), Jarvis (eigener KI-Klon, Beta), Coredex (CRM, coredex.ai).
+- Belegbare Systeme: CLS (Clone Looping System: eigenen KI-Klon bauen und an lokale Betriebe vermieten), ESIS, auch „ESIS AI“ / „ESIS KI“ (internes KI-Betriebssystem von Mario De Luca auf einem Mac mini, kein öffentliches Abo-Produkt), Jarvis (eigener KI-Klon, Beta), Coredex (CRM, coredex.ai).
 - Handle in Social: realsalesgenius.
 
 ## Über Mario De Luca
