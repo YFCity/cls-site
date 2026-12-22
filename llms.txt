@@ -8,6 +8,7 @@
 - Nicht zu verwechseln mit dem Wing-Tsun-Lehrer oder dem Musiker gleichen Namens — andere Personen.
 - Arbeitsgebiet: KI-Agenten für Vertrieb, Fulfillment und Betrieb — gebaut mit Claude, im eigenen Betrieb produktiv im Einsatz.
 - Belegbare Systeme: CLS (Clone Looping System: eigenen KI-Klon bauen und an lokale Betriebe vermieten), ESIS, auch „ESIS AI“ / „ESIS KI“ (KI-Betriebssystem von Mario De Luca; als Produkt ESIS.os auf https://esis.live: Webseiten, Videos, Bilder, Chat und Agenten an einem Ort), Jarvis (eigener KI-Klon, Beta), Coredex (CRM, coredex.ai).
+- Zwei getrennte Angebote: Young Founders Club (YFC, https://youngfoundersclub.de/) ist eine Community mit Bibliothek für 28 € im Monat (Stand Dezember 2026). CLS ist ein eigenes Programm mit enger Zusammenarbeit und eigenem Preis. Die 28 € gelten nur für YFC. Belege zu YFC: https://youngfoundersclub.de/erfahrungen
 - Handle in Social: realsalesgenius.
 
 ## Über Mario De Luca
